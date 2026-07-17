@@ -31,7 +31,7 @@ export function EntryForm({
 }) {
   const [staffType, setStaffType] = useState<StaffType>(STAFF_TYPES[0]);
   const [entryType, setEntryType] = useState<EntryType>("walkin");
-  const [bookingSource, setBookingSource] = useState<ReservedBookingSource>("call");
+  const [bookingSource, setBookingSource] = useState<ReservedBookingSource | "">("");
   const [otherSourceText, setOtherSourceText] = useState("");
   const [guestName, setGuestName] = useState("");
   const [mobileNo, setMobileNo] = useState("");
@@ -46,9 +46,8 @@ export function EntryForm({
   function handleEntryTypeChange(next: EntryType) {
     setEntryType(next);
     if (next === "walkin") {
+      setBookingSource("");
       setOtherSourceText("");
-    } else {
-      setBookingSource("call");
     }
   }
 
@@ -61,6 +60,18 @@ export function EntryForm({
     e.preventDefault();
     setStatus("loading");
     setMessage("");
+
+    if (entryType === "reserved" && !bookingSource) {
+      setStatus("error");
+      setMessage("Please select a reservation source.");
+      return;
+    }
+
+    if (entryType === "reserved" && bookingSource === "other" && !otherSourceText.trim()) {
+      setStatus("error");
+      setMessage("Please specify the reservation source.");
+      return;
+    }
 
     try {
       const res = await fetch("/api/reservations", {
@@ -154,13 +165,17 @@ export function EntryForm({
               <select
                 id="bookingSource"
                 value={bookingSource}
+                required
                 onChange={(e) => {
-                  const value = e.target.value as ReservedBookingSource;
+                  const value = e.target.value as ReservedBookingSource | "";
                   setBookingSource(value);
                   if (value !== "other") setOtherSourceText("");
                 }}
                 className={inputClass}
               >
+                <option value="" disabled className="bg-hop-black">
+                  Select source
+                </option>
                 {RESERVED_BOOKING_SOURCES.map((s) => (
                   <option key={s.id} value={s.id} className="bg-hop-black">
                     {s.label}
