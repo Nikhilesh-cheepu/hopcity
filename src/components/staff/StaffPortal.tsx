@@ -85,7 +85,7 @@ export function StaffPortal() {
             from={dateFrom}
             to={dateTo}
           />
-          <SendReportButton from={dateFrom} to={dateTo} />
+          <SendReportButton />
           <GuestList
             key={`guests-${refreshKey}-${dateFrom}-${dateTo}`}
             from={dateFrom}

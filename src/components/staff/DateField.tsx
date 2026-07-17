@@ -5,6 +5,7 @@ import {
   daysAgoDateString,
   todayDateString,
   tomorrowDateString,
+  yesterdayDateString,
 } from "@/lib/datetime-ui";
 
 const inputClass =
@@ -22,11 +23,12 @@ export function DateField({
   onChange: (value: string) => void;
   min?: string;
   max?: string;
-  quickPicks?: ("today" | "tomorrow")[];
+  quickPicks?: ("today" | "tomorrow" | "yesterday")[];
   label?: string;
 }) {
   const today = todayDateString();
   const tomorrow = tomorrowDateString();
+  const yesterday = yesterdayDateString();
 
   return (
     <div className="space-y-2">
@@ -40,6 +42,14 @@ export function DateField({
           {quickPicks.includes("today") && (
             <QuickChip active={value === today} onClick={() => onChange(today)}>
               Today
+            </QuickChip>
+          )}
+          {quickPicks.includes("yesterday") && (
+            <QuickChip
+              active={value === yesterday}
+              onClick={() => onChange(yesterday)}
+            >
+              Yesterday
             </QuickChip>
           )}
           {quickPicks.includes("tomorrow") && (
@@ -77,6 +87,7 @@ export function DateRangeFields({
   onToChange: (value: string) => void;
 }) {
   const today = todayDateString();
+  const yesterday = yesterdayDateString();
   const last7 = daysAgoDateString(6);
 
   return (
@@ -92,13 +103,22 @@ export function DateRangeFields({
           Today
         </QuickChip>
         <QuickChip
+          active={from === yesterday && to === yesterday}
+          onClick={() => {
+            onFromChange(yesterday);
+            onToChange(yesterday);
+          }}
+        >
+          Yesterday
+        </QuickChip>
+        <QuickChip
           active={from === last7 && to === today}
           onClick={() => {
             onFromChange(last7);
             onToChange(today);
           }}
         >
-          Last 7 days
+          Past 7 days
         </QuickChip>
         <QuickChip
           active={from === ALL_TIME_FROM_DATE && to === today}
@@ -130,7 +150,7 @@ export function DateRangeFields({
   );
 }
 
-function QuickChip({
+export function QuickChip({
   children,
   active,
   onClick,

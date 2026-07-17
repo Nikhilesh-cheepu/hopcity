@@ -23,6 +23,10 @@ export function tomorrowDateString(): string {
   return addDaysToDateString(todayDateString(), 1);
 }
 
+export function yesterdayDateString(): string {
+  return addDaysToDateString(todayDateString(), -1);
+}
+
 export function daysAgoDateString(days: number): string {
   return addDaysToDateString(todayDateString(), -days);
 }
