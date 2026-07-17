@@ -30,6 +30,11 @@ export const BOOKING_SOURCES = [
   { id: "zomato", label: "Zomato" },
   { id: "call", label: "Call" },
   { id: "eatos", label: "Eatos" },
+  { id: "instagram_ads", label: "Instagram Ads" },
+  { id: "google_ads", label: "Google Ads" },
+  { id: "youtube_ads", label: "YouTube Ads" },
+  { id: "friends", label: "Friends suggestion" },
+  { id: "revisit", label: "Revisit" },
   { id: "other", label: "Others" },
 ] as const;
 
