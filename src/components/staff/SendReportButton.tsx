@@ -3,8 +3,7 @@
 import { useState } from "react";
 import {
   buildStaffReportMessage,
-  getReportRecipient,
-  whatsAppUrl,
+  whatsAppShareUrl,
   type ReportStats,
 } from "@/lib/whatsapp";
 import type { ReservationRecord } from "@/lib/reservations";
@@ -39,8 +38,7 @@ export function SendReportButton({ from, to }: { from: string; to: string }) {
         reservations: (resData.reservations ?? []) as ReservationRecord[],
       });
 
-      const url = whatsAppUrl(getReportRecipient(), message);
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.location.href = whatsAppShareUrl(message);
     } catch {
       setError("Failed to build report.");
     } finally {
@@ -57,7 +55,7 @@ export function SendReportButton({ from, to }: { from: string; to: string }) {
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-4 py-3 text-sm font-bold text-[#25D366] shadow-[0_0_24px_rgba(37,211,102,0.18)] transition hover:bg-[#25D366]/25 active:scale-[0.98] disabled:opacity-60"
       >
         <WhatsAppIcon />
-        {loading ? "Preparing Report…" : "Send Report on WhatsApp"}
+        {loading ? "Preparing Report…" : "Open Report in WhatsApp"}
       </button>
       {error && <p className="mt-2 text-center text-xs text-red-400">{error}</p>}
     </div>

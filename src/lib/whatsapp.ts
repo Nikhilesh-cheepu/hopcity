@@ -126,7 +126,7 @@ export function whatsAppUrl(mobileNo: string, message: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
-export function getReportRecipient(): string {
-  const raw = process.env.NEXT_PUBLIC_STAFF_REPORT_WHATSAPP ?? "7013884485";
-  return formatMobileForWhatsApp(raw);
+/** Opens WhatsApp with message only — user picks the recipient. */
+export function whatsAppShareUrl(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
