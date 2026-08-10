@@ -2,6 +2,35 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { normalizeIndianMobile } from "@/lib/mobile";
 
+export async function GET() {
+  if (!db?.waitlistSignup) {
+    return NextResponse.json(
+      { error: "Database not configured." },
+      { status: 503 },
+    );
+  }
+
+  try {
+    const rows = await db.waitlistSignup.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 500,
+    });
+
+    return NextResponse.json({
+      count: rows.length,
+      signups: rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        mobileNo: r.mobileNo,
+        createdAt: r.createdAt.toISOString(),
+      })),
+    });
+  } catch (error) {
+    console.error("Waitlist fetch error:", error);
+    return NextResponse.json({ error: "Failed to load entry list." }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   if (!db?.waitlistSignup) {
     return NextResponse.json(

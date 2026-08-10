@@ -51,19 +51,23 @@ export default function Home() {
         </div>
 
         <section
-          className="mt-5 w-full rounded-2xl border border-white/8 bg-white/[0.02] px-3.5 py-3.5"
+          className="mt-5 w-full rounded-2xl border border-[#74c274]/25 bg-gradient-to-b from-[#74c274]/10 to-transparent px-3.5 py-4"
           aria-labelledby="entry-list-heading"
         >
+          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#85d985]">
+            Premium Guest Access
+          </p>
           <h2
             id="entry-list-heading"
-            className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-hop-white/85"
+            className="mt-1.5 text-sm font-semibold uppercase tracking-[0.12em] text-hop-white"
           >
-            Join the First Entry List
+            Join the Entry List
           </h2>
-          <p className="mt-1 text-[0.7rem] text-hop-white/40">
-            Be among the first to experience Hopcity.
+          <p className="mt-1.5 text-[0.75rem] leading-relaxed text-hop-white/50">
+            Be first to know when we open — and secure your place for the Hopcity rooftop
+            experience.
           </p>
-          <div className="mt-2.5">
+          <div className="mt-3">
             <WaitlistForm />
           </div>
         </section>

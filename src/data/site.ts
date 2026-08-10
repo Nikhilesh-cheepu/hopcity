@@ -39,7 +39,7 @@ export const SITE = {
       "https://www.youtube.com/@hopcitybrewco",
     instagram:
       process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
-      "https://www.instagram.com/hopcitybrewco",
+      "https://www.instagram.com/hopcitybrew.co",
     facebook:
       process.env.NEXT_PUBLIC_FACEBOOK_URL ??
       "https://www.facebook.com/hopcitybrewco",

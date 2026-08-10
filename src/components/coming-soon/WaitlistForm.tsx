@@ -116,7 +116,7 @@ export function WaitlistForm() {
           disabled={status === "loading"}
           className="hop-btn-primary min-h-11 w-full rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition active:scale-[0.98] sm:text-sm"
         >
-          {status === "loading" ? "Joining…" : "Join the First Entry List"}
+          {status === "loading" ? "Joining…" : "Join the Premium Entry List"}
         </button>
       </form>
 

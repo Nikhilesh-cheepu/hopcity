@@ -5,12 +5,13 @@ import { todayDateString } from "@/data/venues";
 import { ClearDataButton } from "./ClearDataButton";
 import { DateField, DateRangeFields } from "./DateField";
 import { EntryForm } from "./EntryForm";
+import { EntryListAdmin } from "./EntryListAdmin";
 import { FollowUpTab } from "./FollowUpTab";
 import { GuestList } from "./GuestList";
 import { SendReportButton } from "./SendReportButton";
 import { TodayStats } from "./TodayStats";
 
-type Tab = "entry" | "guests" | "followup";
+type Tab = "entry" | "guests" | "followup" | "waitlist";
 
 export function StaffPortal() {
   const [tab, setTab] = useState<Tab>("entry");
@@ -33,6 +34,8 @@ export function StaffPortal() {
     if (value < dateFrom) setDateFrom(value);
   }
 
+  const showDates = tab !== "waitlist";
+
   return (
     <div className="mx-auto w-full max-w-lg space-y-4 pb-8 sm:max-w-xl lg:max-w-2xl">
       <header className="text-center">
@@ -44,25 +47,27 @@ export function StaffPortal() {
         </h1>
       </header>
 
-      <div className="rounded-xl border border-hop-green/15 bg-white/[0.03] px-4 py-3 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
-        <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-hop-green/80">
-          {tab === "entry" ? "Entry Date" : "Date Range"}
-        </p>
-        {tab === "entry" ? (
-          <DateField
-            value={dateFrom}
-            onChange={handleFromChange}
-            quickPicks={["today", "tomorrow"]}
-          />
-        ) : (
-          <DateRangeFields
-            from={dateFrom}
-            to={dateTo}
-            onFromChange={handleFromChange}
-            onToChange={handleToChange}
-          />
-        )}
-      </div>
+      {showDates && (
+        <div className="rounded-xl border border-hop-green/15 bg-white/[0.03] px-4 py-3 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
+          <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-hop-green/80">
+            {tab === "entry" ? "Entry Date" : "Date Range"}
+          </p>
+          {tab === "entry" ? (
+            <DateField
+              value={dateFrom}
+              onChange={handleFromChange}
+              quickPicks={["today", "tomorrow"]}
+            />
+          ) : (
+            <DateRangeFields
+              from={dateFrom}
+              to={dateTo}
+              onFromChange={handleFromChange}
+              onToChange={handleToChange}
+            />
+          )}
+        </div>
+      )}
 
       <div className="flex rounded-2xl border border-hop-green/15 bg-black/40 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
         <TabButton active={tab === "entry"} onClick={() => setTab("entry")}>
@@ -73,6 +78,9 @@ export function StaffPortal() {
         </TabButton>
         <TabButton active={tab === "followup"} onClick={() => setTab("followup")}>
           Follow-up
+        </TabButton>
+        <TabButton active={tab === "waitlist"} onClick={() => setTab("waitlist")}>
+          VIP List
         </TabButton>
       </div>
 
@@ -93,13 +101,15 @@ export function StaffPortal() {
           />
           <ClearDataButton onCleared={() => setRefreshKey((k) => k + 1)} />
         </>
-      ) : (
+      ) : tab === "followup" ? (
         <FollowUpTab
           key={`followup-${refreshKey}-${dateFrom}-${dateTo}`}
           from={dateFrom}
           to={dateTo}
           refreshKey={refreshKey}
         />
+      ) : (
+        <EntryListAdmin key={`waitlist-${refreshKey}`} />
       )}
     </div>
   );
@@ -118,7 +128,7 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex-1 rounded-xl py-3 text-sm font-semibold uppercase tracking-[0.12em] transition ${
+      className={`flex-1 rounded-xl py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] transition sm:text-xs sm:tracking-[0.12em] ${
         active
           ? "hop-tab-active"
           : "text-hop-white/45 hover:text-hop-white/70"
