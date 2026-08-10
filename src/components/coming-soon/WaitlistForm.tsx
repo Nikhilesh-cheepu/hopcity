@@ -6,7 +6,7 @@ import { normalizeIndianMobile } from "@/lib/mobile";
 type Status = "idle" | "loading" | "success" | "error";
 
 const inputClass =
-  "min-h-12 w-full rounded-xl border border-hop-green/30 bg-white/5 px-4 py-3 text-base text-hop-white placeholder:text-hop-white/35 outline-none transition focus:border-hop-green focus:ring-2 focus:ring-hop-green/20 disabled:opacity-60";
+  "min-h-10 w-full rounded-lg border border-hop-green/25 bg-white/[0.04] px-3.5 py-2 text-sm text-hop-white placeholder:text-hop-white/35 outline-none transition focus:border-hop-green focus:ring-1 focus:ring-hop-green/25 disabled:opacity-60";
 
 export function WaitlistForm() {
   const [name, setName] = useState("");
@@ -53,11 +53,11 @@ export function WaitlistForm() {
     return (
       <div
         role="status"
-        className="w-full rounded-2xl border border-[#74c274]/35 bg-[#74c274]/10 px-5 py-6 text-center"
+        className="w-full rounded-xl border border-[#74c274]/35 bg-[#74c274]/10 px-4 py-4 text-center"
       >
-        <p className="text-lg font-semibold text-[#85d985]">You’re on the list 🍺</p>
-        <p className="mt-2 text-sm text-hop-white/55">
-          Follow Hopcity and stay connected.
+        <p className="text-base font-semibold text-[#85d985]">You’re on the list 🍺</p>
+        <p className="mt-1 text-xs text-hop-white/55">
+          Now follow Hopcity above — don’t miss the launch.
         </p>
       </div>
     );
@@ -65,7 +65,7 @@ export function WaitlistForm() {
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
+      <form onSubmit={handleSubmit} className="flex w-full flex-col gap-2">
         <div>
           <label htmlFor="entry-name" className="sr-only">
             Name
@@ -114,14 +114,14 @@ export function WaitlistForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="hop-btn-primary min-h-13 w-full rounded-xl px-6 py-3.5 text-sm uppercase tracking-[0.12em] transition active:scale-[0.98] sm:text-base"
+          className="hop-btn-primary min-h-11 w-full rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition active:scale-[0.98] sm:text-sm"
         >
           {status === "loading" ? "Joining…" : "Join the First Entry List"}
         </button>
       </form>
 
       {message && status === "error" && (
-        <p role="status" className="mt-3 text-center text-sm text-red-400">
+        <p role="status" className="mt-2 text-center text-xs text-red-400">
           {message}
         </p>
       )}

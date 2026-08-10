@@ -79,12 +79,12 @@ export default function PrivacyPage() {
               longer wish to receive future communications from Hopcity, please contact us
               at{" "}
               <a
-                href={`tel:+91${SITE.contact.mobile}`}
+                href={`tel:+91${SITE.privacyContact.mobile}`}
                 className="text-[#85d985] underline-offset-2 hover:underline"
               >
-                {SITE.contact.mobile}
+                {SITE.privacyContact.mobile}
               </a>{" "}
-              ({SITE.contact.name}) and we will assist you.
+              ({SITE.privacyContact.name}) and we will assist you.
             </p>
           </section>
 

@@ -32,23 +32,23 @@ export const SITE = {
     "Ireland",
     "France",
   ],
+  /** Order shown on homepage: YouTube → Instagram → Facebook */
   social: {
+    youtube:
+      process.env.NEXT_PUBLIC_YOUTUBE_URL ??
+      "https://www.youtube.com/@hopcitybrewco",
     instagram:
       process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
       "https://www.instagram.com/hopcitybrewco",
     facebook:
       process.env.NEXT_PUBLIC_FACEBOOK_URL ??
       "https://www.facebook.com/hopcitybrewco",
-    youtube:
-      process.env.NEXT_PUBLIC_YOUTUBE_URL ??
-      "https://www.youtube.com/@hopcitybrewco",
-    threads:
-      process.env.NEXT_PUBLIC_THREADS_URL ??
-      "https://www.threads.net/@hopcitybrewco",
-    whatsappChannel:
-      process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL ??
-      "https://www.whatsapp.com/channel/hopcitybrewco",
   },
+  privacyContact: {
+    name: "Nikhilesh",
+    mobile: "7013884485",
+  },
+  /** Venue help contact used in WhatsApp guest messages */
   contact: {
     name: "Anil Pavuluri",
     mobile: "7073456789",
