@@ -5,8 +5,9 @@ import { normalizeIndianMobile } from "@/lib/mobile";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+/* text-base (16px) prevents iOS Safari from zooming the whole page on focus */
 const inputClass =
-  "min-h-10 w-full rounded-lg border border-hop-green/25 bg-white/[0.04] px-3.5 py-2 text-sm text-hop-white placeholder:text-hop-white/35 outline-none transition focus:border-hop-green focus:ring-1 focus:ring-hop-green/25 disabled:opacity-60";
+  "min-h-11 w-full rounded-lg border border-hop-green/25 bg-white/[0.04] px-3.5 py-2.5 text-base text-hop-white placeholder:text-hop-white/35 outline-none transition focus:border-hop-green focus:ring-1 focus:ring-hop-green/25 disabled:opacity-60";
 
 export function WaitlistForm() {
   const [name, setName] = useState("");
