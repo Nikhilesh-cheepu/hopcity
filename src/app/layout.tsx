@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
+import { SITE } from "@/data/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -9,9 +10,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Hopcity Brew Co. | Coming Soon",
+  metadataBase: new URL(SITE.domain),
+  title: {
+    default: "Hopcity Brew.co | Hyderabad’s Largest Rooftop Microbrewery",
+    template: "%s",
+  },
   description:
-    "The World in Your Glass. Hopcity Brew Co. — a world-class brewery experience coming to Sarath City Capital Mall, Hyderabad.",
+    "Hopcity Brew.co — Hyderabad’s largest rooftop microbrewery at Sarath City Capital Mall. 8 fresh beers crafted in-house.",
   icons: {
     icon: [
       { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -21,10 +26,14 @@ export const metadata: Metadata = {
     shortcut: "/brand/favicon-32.png",
   },
   openGraph: {
-    title: "Hopcity Brew Co. | Coming Soon",
-    description: "Find your world at Hopcity. The World in Your Glass.",
+    siteName: SITE.name,
     type: "website",
+    locale: "en_IN",
     images: ["/brand/hopcity-logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

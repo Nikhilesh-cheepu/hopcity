@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { normalizeIndianMobile } from "@/lib/mobile";
 
 export async function POST(request: Request) {
-  if (!db) {
+  if (!db?.waitlistSignup) {
     return NextResponse.json(
       { error: "Database not configured. Add Railway URLs to .env.local." },
       { status: 503 },
@@ -13,13 +12,28 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const mobileNormalized = normalizeIndianMobile(
+      typeof body.mobileNo === "string" ? body.mobileNo : "",
+    );
 
-    if (!email || !EMAIL_REGEX.test(email)) {
-      return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 });
+    if (!name || name.length < 2 || name.length > 80) {
+      return NextResponse.json(
+        { error: "Please enter your name." },
+        { status: 400 },
+      );
     }
 
-    await db.waitlistSignup.create({ data: { email } });
+    if (!mobileNormalized) {
+      return NextResponse.json(
+        { error: "Enter a valid Indian mobile (+91 or 10 digits)." },
+        { status: 400 },
+      );
+    }
+
+    await db.waitlistSignup.create({
+      data: { name, mobileNo: mobileNormalized },
+    });
 
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
@@ -30,7 +44,7 @@ export async function POST(request: Request) {
       error.code === "P2002"
     ) {
       return NextResponse.json(
-        { success: true, message: "You are already on the list." },
+        { success: true, message: "You’re already on the list." },
         { status: 200 },
       );
     }

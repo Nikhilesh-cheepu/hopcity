@@ -9,8 +9,11 @@ datasource db {
 
 model WaitlistSignup {
   id        String   @id @default(cuid())
-  email     String   @unique
+  name      String
+  mobileNo  String   @unique
   createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Reservation {
