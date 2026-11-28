@@ -1,8 +1,8 @@
 export const VENUES = [
-  { id: "c53", label: "C53" },
-  { id: "boilerroom", label: "Boiler Room" },
+  { id: "hopcity", label: "Hopcity" },
   { id: "firefly", label: "Firefly" },
-  { id: "thehub", label: "The Hub" },
+  { id: "boilerroom", label: "Boiler Room" },
+  { id: "asilmandi", label: "Asil Mandi" },
 ] as const;
 
 export type VenueId = (typeof VENUES)[number]["id"];

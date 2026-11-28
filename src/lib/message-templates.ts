@@ -18,7 +18,7 @@ const TEMPLATES: Record<MessageTemplateKind, string> = {
 
 Thank you for visiting *{venue}*. We hope your {occasion} was wonderful and that you had a memorable time with us.
 
-If you need any help or would like to share feedback, please reach out to *{contactName}* at *{contactMobile}* — available for all our outlets.
+If you need any help or would like to share feedback, please reach out at *{contactMobile}* — available for all our outlets.
 
 We would love to welcome you back again soon.
 
@@ -31,7 +31,7 @@ Thank you for dining with us at *{venue}* on {visitDate}. We hope you enjoyed yo
 
 Your feedback and reviews mean a lot to us. If you have a moment, we would truly appreciate hearing from you.
 
-For any help, please contact *{contactName}* at *{contactMobile}*.
+For any help, please contact *{contactMobile}*.
 
 Thank you for choosing us,
 Team {venue}`,
@@ -40,7 +40,7 @@ Team {venue}`,
 
 This is a friendly reminder from *Team {venue}*. We look forward to connecting with you again.
 
-If you need anything in the meantime, please contact *{contactName}* at *{contactMobile}*.
+If you need anything in the meantime, please contact *{contactMobile}*.
 
 Warm regards,
 Team {venue}`,
@@ -68,6 +68,5 @@ export function buildTemplateMessage(
     .replaceAll("{venue}", venueLabel)
     .replaceAll("{occasion}", occasionPhrase(ctx))
     .replaceAll("{visitDate}", formatVisitDate(ctx.visitDate))
-    .replaceAll("{contactName}", VENUE_HELP_CONTACT.name)
     .replaceAll("{contactMobile}", VENUE_HELP_CONTACT.mobile);
 }

@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               >
                 {SITE.privacyContact.mobile}
               </a>{" "}
-              ({SITE.privacyContact.name}) and we will assist you.
+              and we will assist you.
             </p>
           </section>
 

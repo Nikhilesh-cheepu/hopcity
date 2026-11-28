@@ -45,12 +45,10 @@ export const SITE = {
       "https://www.facebook.com/hopcitybrewco",
   },
   privacyContact: {
-    name: "Nikhilesh",
-    mobile: "7013884485",
+    mobile: "9845738940",
   },
   /** Venue help contact used in WhatsApp guest messages */
   contact: {
-    name: "Anil Pavuluri",
-    mobile: "7073456789",
+    mobile: "9845738940",
   },
 } as const;
