@@ -32,11 +32,8 @@ export const SITE = {
     "Ireland",
     "France",
   ],
-  /** Order shown on homepage: YouTube → Instagram → Facebook */
+  /** Order shown on homepage: Instagram → Facebook */
   social: {
-    youtube:
-      process.env.NEXT_PUBLIC_YOUTUBE_URL ??
-      "https://www.youtube.com/@hopcitybrewco",
     instagram:
       process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
       "https://www.instagram.com/hopcitybrew.co",

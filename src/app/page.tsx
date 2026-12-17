@@ -31,13 +31,7 @@ export default function Home() {
           <HopLogo />
         </div>
 
-        <div className="hop-badge mt-3 inline-flex items-center rounded-full px-3 py-0.5">
-          <span className="text-[0.55rem] font-bold uppercase tracking-[0.24em]">
-            Coming Soon
-          </span>
-        </div>
-
-        <h1 className="mt-3 text-[1.2rem] font-semibold leading-snug text-hop-white sm:text-[1.55rem]">
+        <h1 className="mt-4 text-[1.2rem] font-semibold leading-snug text-hop-white sm:text-[1.55rem]">
           {SITE.tagline}
         </h1>
 
