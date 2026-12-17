@@ -2,13 +2,10 @@
 
 import { useState, type ReactNode } from "react";
 import { todayDateString } from "@/data/venues";
-import { ClearDataButton } from "./ClearDataButton";
 import { DateField, DateRangeFields } from "./DateField";
 import { EntryForm } from "./EntryForm";
 import { FollowUpTab } from "./FollowUpTab";
-import { GuestList } from "./GuestList";
-import { SendReportButton } from "./SendReportButton";
-import { TodayStats } from "./TodayStats";
+import { GuestsTab } from "./GuestsTab";
 
 type Tab = "entry" | "guests" | "followup";
 
@@ -47,25 +44,27 @@ export function StaffPortal() {
         </p>
       </header>
 
-      <div className="rounded-xl border border-hop-green/15 bg-white/[0.03] px-4 py-3 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
-        <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-hop-green/80">
-          {tab === "entry" ? "Entry Date" : "Date Range"}
-        </p>
-        {tab === "entry" ? (
-          <DateField
-            value={dateFrom}
-            onChange={handleFromChange}
-            quickPicks={["today", "tomorrow"]}
-          />
-        ) : (
-          <DateRangeFields
-            from={dateFrom}
-            to={dateTo}
-            onFromChange={handleFromChange}
-            onToChange={handleToChange}
-          />
-        )}
-      </div>
+      {tab !== "guests" && (
+        <div className="rounded-xl border border-hop-green/15 bg-white/[0.03] px-4 py-3 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
+          <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-hop-green/80">
+            {tab === "entry" ? "Entry Date" : "Date Range"}
+          </p>
+          {tab === "entry" ? (
+            <DateField
+              value={dateFrom}
+              onChange={handleFromChange}
+              quickPicks={["today", "tomorrow"]}
+            />
+          ) : (
+            <DateRangeFields
+              from={dateFrom}
+              to={dateTo}
+              onFromChange={handleFromChange}
+              onToChange={handleToChange}
+            />
+          )}
+        </div>
+      )}
 
       <div className="flex rounded-2xl border border-hop-green/15 bg-black/40 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
         <TabButton active={tab === "entry"} onClick={() => setTab("entry")}>
@@ -82,20 +81,7 @@ export function StaffPortal() {
       {tab === "entry" ? (
         <EntryForm date={dateFrom} onSuccess={handleEntrySuccess} />
       ) : tab === "guests" ? (
-        <>
-          <TodayStats
-            key={`stats-${refreshKey}-${dateFrom}-${dateTo}`}
-            from={dateFrom}
-            to={dateTo}
-          />
-          <SendReportButton />
-          <GuestList
-            key={`guests-${refreshKey}-${dateFrom}-${dateTo}`}
-            from={dateFrom}
-            to={dateTo}
-          />
-          <ClearDataButton onCleared={() => setRefreshKey((k) => k + 1)} />
-        </>
+        <GuestsTab />
       ) : (
         <FollowUpTab
           key={`followup-${refreshKey}-${dateFrom}-${dateTo}`}

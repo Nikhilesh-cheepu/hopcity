@@ -31,6 +31,11 @@ export function daysAgoDateString(days: number): string {
   return addDaysToDateString(todayDateString(), -days);
 }
 
+/** First day of the current IST calendar month (yyyy-mm-dd). */
+export function monthStartDateString(dateStr: string = todayDateString()): string {
+  return `${dateStr.slice(0, 8)}01`;
+}
+
 /** 12:00–23:30 IST in 30-minute steps. */
 export function buildTimeOptions(): { value: string; label: string }[] {
   const options: { value: string; label: string }[] = [];

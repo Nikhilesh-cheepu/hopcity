@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { getSpecialOccasionLabel, hasSpecialOccasion } from "@/data/occasions";
-import { BOOKING_SOURCES, VENUES } from "@/data/venues";
 import {
   formatTime,
   reservationBookingSourceLabel,
@@ -19,75 +18,26 @@ import { WhatsAppIconButton } from "./WhatsAppIconButton";
 
 type ExpandedPanel = { id: string; type: "reminder" | "occasion" } | null;
 
-export function GuestList({ from, to }: { from: string; to: string }) {
-  const [venueFilter, setVenueFilter] = useState("all");
-  const [sourceFilter, setSourceFilter] = useState("all");
-
-  return (
-    <div className="space-y-3">
-      <div>
-        <p className="mb-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-hop-white/35">
-          Venue
-        </p>
-        <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <FilterChip
-            label="All"
-            active={venueFilter === "all"}
-            onClick={() => setVenueFilter("all")}
-          />
-          {VENUES.map((v) => (
-            <FilterChip
-              key={v.id}
-              label={v.label}
-              active={venueFilter === v.id}
-              onClick={() => setVenueFilter(v.id)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="mb-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-hop-white/35">
-          Source
-        </p>
-        <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <FilterChip
-            label="All"
-            active={sourceFilter === "all"}
-            onClick={() => setSourceFilter("all")}
-          />
-          {BOOKING_SOURCES.map((s) => (
-            <FilterChip
-              key={s.id}
-              label={s.label}
-              active={sourceFilter === s.id}
-              onClick={() => setSourceFilter(s.id)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <GuestListResults
-        key={`${from}-${to}-${venueFilter}-${sourceFilter}`}
-        from={from}
-        to={to}
-        venueFilter={venueFilter}
-        sourceFilter={sourceFilter}
-      />
-    </div>
-  );
+export function GuestList({
+  from,
+  to,
+  venue,
+}: {
+  from: string;
+  to: string;
+  venue: string;
+}) {
+  return <GuestListResults key={`${from}-${to}-${venue}`} from={from} to={to} venueFilter={venue} />;
 }
 
 function GuestListResults({
   from,
   to,
   venueFilter,
-  sourceFilter,
 }: {
   from: string;
   to: string;
   venueFilter: string;
-  sourceFilter: string;
 }) {
   const [reservations, setReservations] = useState<ReservationRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -97,7 +47,6 @@ function GuestListResults({
     let cancelled = false;
     const params = new URLSearchParams({ from, to });
     if (venueFilter !== "all") params.set("venue", venueFilter);
-    if (sourceFilter !== "all") params.set("bookingSource", sourceFilter);
 
     fetch(`/api/reservations?${params}`)
       .then((r) => r.json())
@@ -111,7 +60,7 @@ function GuestListResults({
     return () => {
       cancelled = true;
     };
-  }, [from, to, venueFilter, sourceFilter]);
+  }, [from, to, venueFilter]);
 
   function updateReservation(updated: ReservationRecord) {
     setReservations((list) => list.map((r) => (r.id === updated.id ? updated : r)));
@@ -138,14 +87,21 @@ function GuestListResults({
     return (
       <GlassCard>
         <p className="py-6 text-center text-sm text-hop-white/40">
-          No guests for this period
-          {venueFilter !== "all" || sourceFilter !== "all" ? " with these filters" : ""}.
+          No guests for this period{venueFilter !== "all" ? " at this venue" : ""}.
         </p>
       </GlassCard>
     );
   }
 
+  const totalGuests = reservations.reduce((sum, r) => sum + r.partySize, 0);
+
   return (
+    <div className="space-y-3">
+    <p className="text-xs text-hop-white/45">
+      <span className="font-semibold text-[#85d985]">{totalGuests} guests</span>
+      {" · "}
+      {reservations.length} entries
+    </p>
     <ul className="space-y-3">
       {reservations.map((r) => (
         <li key={r.id}>
@@ -255,29 +211,6 @@ function GuestListResults({
         </li>
       ))}
     </ul>
-  );
-}
-
-function FilterChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide transition ${
-        active
-          ? "border border-[#74c274] bg-[#74c274]/20 text-[#85d985] shadow-[0_0_20px_rgba(116,194,116,0.3)]"
-          : "border border-white/10 bg-white/5 text-hop-white/50 hover:border-hop-green/25"
-      }`}
-    >
-      {label}
-    </button>
+    </div>
   );
 }

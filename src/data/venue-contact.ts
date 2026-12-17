@@ -1,6 +1,6 @@
-/** Shared help & feedback contact for all outlets. */
+/** Shared enquiry / help contact for all outlets. */
 export const VENUE_HELP_CONTACT = {
-  mobile: "9845738940",
+  mobile: "988887345 / 8341136137",
 } as const;
 
 export function formatHelpContactLine(): string {

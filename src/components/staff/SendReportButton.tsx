@@ -1,44 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ALL_TIME_FROM_DATE,
-  daysAgoDateString,
-  todayDateString,
-  yesterdayDateString,
-} from "@/lib/datetime-ui";
-import { formatDateRangeLabel, type ReservationRecord } from "@/lib/reservations";
+import { type ReservationRecord } from "@/lib/reservations";
 import {
   buildStaffReportMessage,
   whatsAppShareUrl,
   type ReportStats,
 } from "@/lib/whatsapp";
-import { DateField, QuickChip } from "./DateField";
 
-export function SendReportButton() {
-  const today = todayDateString();
-  const [from, setFrom] = useState(today);
-  const [to, setTo] = useState(today);
+export function SendReportButton({
+  from,
+  to,
+  venue,
+}: {
+  from: string;
+  to: string;
+  venue: string;
+}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const yesterday = yesterdayDateString();
-  const last7 = daysAgoDateString(6);
-
-  function setRange(nextFrom: string, nextTo: string) {
-    setFrom(nextFrom);
-    setTo(nextTo);
-  }
-
-  function handleFromChange(value: string) {
-    setFrom(value);
-    if (value > to) setTo(value);
-  }
-
-  function handleToChange(value: string) {
-    setTo(value);
-    if (value < from) setFrom(value);
-  }
 
   async function handleSend() {
     setLoading(true);
@@ -46,6 +26,7 @@ export function SendReportButton() {
 
     try {
       const params = new URLSearchParams({ from, to });
+      if (venue !== "all") params.set("venue", venue);
       const [resRes, statsRes] = await Promise.all([
         fetch(`/api/reservations?${params}`),
         fetch(`/api/reservations/stats?${params}`),
@@ -75,71 +56,17 @@ export function SendReportButton() {
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-[#25D366]/25 bg-[#25D366]/5 px-3 py-3">
-      <div>
-        <p className="mb-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[#25D366]/80">
-          WhatsApp Report
-        </p>
-        <p className="mb-2 text-[0.65rem] text-hop-white/40">
-          Default: today · pick a range then open WhatsApp
-        </p>
-        <div className="mb-2 flex flex-wrap gap-2">
-          <QuickChip
-            active={from === today && to === today}
-            onClick={() => setRange(today, today)}
-          >
-            Today
-          </QuickChip>
-          <QuickChip
-            active={from === yesterday && to === yesterday}
-            onClick={() => setRange(yesterday, yesterday)}
-          >
-            Yesterday
-          </QuickChip>
-          <QuickChip
-            active={from === last7 && to === today}
-            onClick={() => setRange(last7, today)}
-          >
-            Past 7 days
-          </QuickChip>
-          <QuickChip
-            active={from === ALL_TIME_FROM_DATE && to === today}
-            onClick={() => setRange(ALL_TIME_FROM_DATE, today)}
-          >
-            All time
-          </QuickChip>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <DateField
-            label="From"
-            value={from}
-            max={to}
-            onChange={handleFromChange}
-            quickPicks={[]}
-          />
-          <DateField
-            label="To"
-            value={to}
-            min={from}
-            onChange={handleToChange}
-            quickPicks={[]}
-          />
-        </div>
-        <p className="mt-2 text-[0.65rem] text-hop-white/35">
-          Sending: {formatDateRangeLabel(from, to)}
-        </p>
-      </div>
-
+    <div>
       <button
         type="button"
         onClick={handleSend}
         disabled={loading}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-4 py-3 text-sm font-bold text-[#25D366] shadow-[0_0_24px_rgba(37,211,102,0.18)] transition hover:bg-[#25D366]/25 active:scale-[0.98] disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-3 py-3 text-sm font-bold text-[#25D366] shadow-[0_0_24px_rgba(37,211,102,0.18)] transition hover:bg-[#25D366]/25 active:scale-[0.98] disabled:opacity-60"
       >
         <WhatsAppIcon />
-        {loading ? "Preparing Report…" : "Open Report in WhatsApp"}
+        {loading ? "Preparing…" : "Send WA Report"}
       </button>
-      {error && <p className="text-center text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-1 text-center text-xs text-red-400">{error}</p>}
     </div>
   );
 }

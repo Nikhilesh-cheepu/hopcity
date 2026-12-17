@@ -26,6 +26,7 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const resolved = resolveDateFilter(searchParams);
+  const venue = searchParams.get("venue");
 
   if (!resolved) {
     return NextResponse.json(
@@ -36,7 +37,10 @@ export async function GET(request: Request) {
 
   try {
     const rows = await db.reservation.findMany({
-      where: { visitDate: resolved.range },
+      where: {
+        visitDate: resolved.range,
+        ...(venue && venue !== "all" ? { venue } : {}),
+      },
       select: {
         venue: true,
         partySize: true,
